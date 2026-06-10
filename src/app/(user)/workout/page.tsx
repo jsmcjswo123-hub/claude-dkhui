@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { getCurrentDayNumber } from '@/lib/utils'
 import CertificationCapture from '@/components/CertificationCapture'
@@ -68,13 +69,15 @@ export default function WorkoutPage() {
             <p className="text-blue-200 text-sm">안녕하세요,</p>
             <h1 className="text-xl font-bold">{profile.nickname}</h1>
           </div>
-          {profile.profile_image_url ? (
-            <img src={profile.profile_image_url} alt="프로필" className="w-11 h-11 rounded-full object-cover border-2 border-white/30" />
-          ) : (
-            <div className="w-11 h-11 rounded-full bg-blue-400/30 flex items-center justify-center">
-              <span className="text-lg font-bold">{profile.nickname?.[0] ?? '?'}</span>
-            </div>
-          )}
+          <Link href="/profile" className="active:scale-95 transition-all">
+            {profile.profile_image_url ? (
+              <img src={profile.profile_image_url} alt="프로필" className="w-11 h-11 rounded-full object-cover border-2 border-white/30" />
+            ) : (
+              <div className="w-11 h-11 rounded-full bg-blue-400/30 flex items-center justify-center">
+                <span className="text-lg font-bold">{profile.nickname?.[0] ?? '?'}</span>
+              </div>
+            )}
+          </Link>
         </div>
 
         {/* 진행 링 */}

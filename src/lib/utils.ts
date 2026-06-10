@@ -20,6 +20,74 @@ export function getBMIGroupLabel(group: BMIGroup | null): string {
   }
 }
 
+export function getBMIGroupDescription(group: BMIGroup | null): string {
+  switch (group) {
+    case 'A': return '운동 강도를 높여 적극적인 체중 감량을 목표합니다.'
+    case 'B': return '균형 잡힌 운동으로 건강한 체중 유지를 목표합니다.'
+    case 'C': return '꾸준한 운동으로 체력 향상과 건강 유지를 목표합니다.'
+    default: return ''
+  }
+}
+
+export interface BMIDetail {
+  label: string
+  textColor: string
+  bgColor: string
+  borderColor: string
+  description: string
+  range: string
+}
+
+export function getBMIDetail(bmi: number): BMIDetail {
+  if (bmi < 18.5) return {
+    label: '저체중',
+    textColor: 'text-blue-600',
+    bgColor: 'bg-blue-50',
+    borderColor: 'border-blue-200',
+    description: '체중이 정상 범위보다 낮습니다.',
+    range: '18.5 미만',
+  }
+  if (bmi < 23) return {
+    label: '정상',
+    textColor: 'text-green-700',
+    bgColor: 'bg-green-50',
+    borderColor: 'border-green-200',
+    description: '이상적인 체중 범위입니다.',
+    range: '18.5 ~ 22.9',
+  }
+  if (bmi < 25) return {
+    label: '과체중',
+    textColor: 'text-amber-600',
+    bgColor: 'bg-amber-50',
+    borderColor: 'border-amber-200',
+    description: '정상 범위를 약간 초과했습니다.',
+    range: '23.0 ~ 24.9',
+  }
+  if (bmi < 30) return {
+    label: '비만',
+    textColor: 'text-brand-red',
+    bgColor: 'bg-red-50',
+    borderColor: 'border-red-200',
+    description: '체중 감량이 권장됩니다.',
+    range: '25.0 ~ 29.9',
+  }
+  return {
+    label: '고도비만',
+    textColor: 'text-red-900',
+    bgColor: 'bg-red-100',
+    borderColor: 'border-red-300',
+    description: '전문의 상담과 적극적인 체중 관리가 필요합니다.',
+    range: '30.0 이상',
+  }
+}
+
+// BMI 미터 바 위치 계산 (15~40 범위, 0~100%)
+export function getBMIPercent(bmi: number): number {
+  const MIN = 15
+  const MAX = 40
+  return Math.min(100, Math.max(0, ((bmi - MIN) / (MAX - MIN)) * 100))
+}
+
 export function getCurrentDayNumber(startDateStr: string): number {
   const start = new Date(startDateStr)
   const today = new Date()

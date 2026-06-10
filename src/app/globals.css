@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #1B3A8A;
+  --brand-red: #CC2936;
+  --bottom-nav-height: 64px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #F5F6FA;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+}
+
+/* 스크롤바 숨기기 (모바일) */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+/* 바텀 네비게이션 여백 */
+.page-content {
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+}
+
+/* 안전 영역 고려한 바텀 네비 */
+.bottom-nav {
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-sm p-4;
+  }
+
+  .btn-primary {
+    @apply bg-brand-blue text-white font-semibold py-3 px-6 rounded-xl
+           active:scale-95 transition-all duration-150 disabled:opacity-50
+           disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  .btn-red {
+    @apply bg-brand-red text-white font-semibold py-3 px-6 rounded-xl
+           active:scale-95 transition-all duration-150 disabled:opacity-50
+           disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-brand-blue text-brand-blue font-semibold py-3 px-6 rounded-xl
+           active:scale-95 transition-all duration-150 bg-white
+           disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-3 text-gray-900
+           focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent
+           bg-white placeholder-gray-400 text-base;
+  }
+
+  .badge-group-a {
+    @apply bg-red-100 text-brand-red text-xs font-bold px-2 py-0.5 rounded-full;
+  }
+  .badge-group-b {
+    @apply bg-blue-100 text-brand-blue text-xs font-bold px-2 py-0.5 rounded-full;
+  }
+  .badge-group-c {
+    @apply bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full;
+  }
+}
